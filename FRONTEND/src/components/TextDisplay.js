@@ -12,15 +12,23 @@ const TextDisplay = ({ sentences, currentIndex }) => {
 
   return (
     <div className="text-display">
-      <h2>Reading Text</h2>
-      {sentences.map((sentence, index) => (
-        <p 
-          key={index} 
-          className={index === currentIndex ? 'current-sentence' : ''}
-        >
-          {sentence}
-        </p>
-      ))}
+      <h2>Reading Text ({sentences.length} sentences)</h2>
+      {sentences.map((sentence, index) => {
+        // Handle both object and string formats
+        const sentenceText = sentence.text || sentence;
+        const isCurrent = index === currentIndex;
+        const pageInfo = sentence.page !== undefined ? ` (Page ${sentence.page + 1})` : '';
+        
+        return (
+          <div 
+            key={index} 
+            className={`sentence-item ${isCurrent ? 'current-sentence' : ''}`}
+          >
+            <span className="sentence-text">{sentenceText}</span>
+            {pageInfo && <span className="page-info">{pageInfo}</span>}
+          </div>
+        );
+      })}
     </div>
   );
 };
